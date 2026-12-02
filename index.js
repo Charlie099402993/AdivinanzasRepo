@@ -64,23 +64,22 @@ app.post('/partidas/:id/adivinar', (req, res) => {
     const id = parseInt(req.params.id);
     const { numero } = req.body;
 
-    // Buscar la partida por ID
     const partida = partidas.find(p => p.id === id);
 
     if (!partida) {
-        return res.status(404).json({ error: `No se encontró una partida con ID ${id}` });
+        return res.status(404).json({ error: `No se encontro una partida con ID ${id}` });
     }
 
     if (partida.estado === "FINALIZADA") {
         return res.status(400).json({ 
-            error: "Esta partida ya ha finalizado. No se permiten más intentos.",
+            error: "Esta partida ya ha finalizado. No se permiten mas intentos.",
             partida 
         });
     }
 
     if (typeof numero !== 'number' || numero < 1 || numero > 10) {
         return res.status(400).json({ 
-            error: 'Debes enviar un "numero" válido entre 1 y 10.' 
+            error: 'Debes enviar un "numero" valido entre 1 y 10.' 
         });
     }
 
@@ -88,14 +87,14 @@ app.post('/partidas/:id/adivinar', (req, res) => {
 
     if (numero < partida.numeroSecreto) {
         return res.status(200).json({
-            mensaje: "El número secreto es mayor",
+            mensaje: "El numero secreto es mayor",
             intentos: partida.intentos
         });
     }
 
     if (numero > partida.numeroSecreto) {
         return res.status(200).json({
-            mensaje: "El número secreto es menor",
+            mensaje: "El numero secreto es menor",
             intentos: partida.intentos
         });
     }
@@ -104,12 +103,11 @@ app.post('/partidas/:id/adivinar', (req, res) => {
     partida.ganado = true;
 
     return res.status(200).json({
-        mensaje: "¡Felicidades! Has adivinado el número secreto.",
+        mensaje: "Felicidades Has adivinado el numero secreto.",
         partida
     });
 });
 
-// Iniciar el servidor
 app.listen(PORT, () => {
     console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
