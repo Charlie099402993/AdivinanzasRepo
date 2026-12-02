@@ -1,0 +1,4 @@
+# puerto del servidor
+PORT=3000
+
+# .env no se sube a github, ya que contiene información sensible, como contraseñas y claves de API. Para evitar subirlo, se agrega al archivo .gitignore.
